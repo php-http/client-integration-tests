@@ -58,9 +58,15 @@ abstract class HttpBaseTest extends TestCase
             'body' => self::getBodies(),
         ];
 
-        $cartesianProduct = new CartesianProduct($sets);
+        if (method_exists(CartesianProduct::class, 'of')) {
+            $cartesianProduct = CartesianProduct::of($sets);
 
-        $cases = $cartesianProduct->compute();
+            $cases = $cartesianProduct->toArray();
+        } else {
+            $cartesianProduct = new CartesianProduct($sets);
+
+            $cases = $cartesianProduct->compute();
+        }
 
         // Filter all TRACE requests with a body, as they're not HTTP spec compliant
         return array_filter($cases, function ($case) {
@@ -81,9 +87,15 @@ abstract class HttpBaseTest extends TestCase
             'body' => self::getBodies(),
         ];
 
-        $cartesianProduct = new CartesianProduct($sets);
+        if (method_exists(CartesianProduct::class, 'of')) {
+            $cartesianProduct = CartesianProduct::of($sets);
 
-        return $cartesianProduct->compute();
+            return $cartesianProduct->toArray();
+        } else {
+            $cartesianProduct = new CartesianProduct($sets);
+
+            return $cartesianProduct->compute();
+        }
     }
 
     private static function getMethods(): array

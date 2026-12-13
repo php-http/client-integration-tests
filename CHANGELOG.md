@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 # 4.x
 
+## [4.1.3] - 2026-12-13
+
+- Fix bug in HttpFeatureTest: Header value must be string, cast strlen to string.
+
 ## [4.1.2] - 2026-12-07
 
 - Support th3n3rd/cartesian-product 1.0, in addition to 0.3

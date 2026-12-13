@@ -42,7 +42,7 @@ abstract class HttpFeatureTest extends TestCase
     {
         $testData = 'Test data';
         $request = self::$messageFactory->createRequest('POST', 'https://httpbin.org/post');
-        $request = $request->withHeader('Content-Length', strlen($testData));
+        $request = $request->withHeader('Content-Length', (string) strlen($testData));
         $request = $request->withBody(self::$streamFactory->createStream($testData));
 
         $response = $this->createClient()->sendRequest($request);
